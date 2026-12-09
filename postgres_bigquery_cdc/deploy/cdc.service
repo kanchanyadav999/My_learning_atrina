@@ -1,0 +1,19 @@
+# systemd unit for a GCE VM — keeps the consumer running and restarts it on crash.
+# Install:  sudo cp deploy/cdc.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#           sudo systemctl enable --now cdc
+# Logs:     journalctl -u cdc -f
+[Unit]
+Description=PostgreSQL to BigQuery CDC consumer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cdc
+WorkingDirectory=/opt/postgres_bigquery_cdc
+EnvironmentFile=/opt/postgres_bigquery_cdc/.env
+ExecStart=/opt/postgres_bigquery_cdc/venv/bin/python main.py run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

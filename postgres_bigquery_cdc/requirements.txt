@@ -1,0 +1,5 @@
+psycopg2-binary>=2.9
+google-cloud-bigquery>=3.11
+google-cloud-secret-manager>=2.16
+python-dotenv>=1.0
+PyYAML>=6.0
